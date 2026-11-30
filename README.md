@@ -1,5 +1,7 @@
 # Surveillance épidémiologique du paludisme
 
+Application en ligne : https://surveillance-paludisme-kgzvndua6ydwth8dxec4uc.streamlit.app/
+
 Tableau de bord interactif (Python, Streamlit, Plotly) construit à partir d'un export KoboToolbox de
 consultations pour fièvre : nettoyage des données, indicateurs de surveillance, seuil épidémique
 hebdomadaire, analyse du lien pluie-cas et suivi des intrants.
