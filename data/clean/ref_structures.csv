@@ -1,0 +1,37 @@
+district,aire_sante,formation_sanitaire,type_fs,milieu,code_fs,population_aire
+Dabaro,AS Dabaro 1,CSCom Centre Dabaro,CSCom,Urbain,FS001,106930
+Dabaro,AS Dabaro 2,CSCom Nord Dabaro,CSCom,Rural,FS002,52287
+Dabaro,AS Dabaro 3,CSCom Sud Dabaro,CSCom,Rural,FS003,37772
+Dabaro,AS Dabaro 4,CSCom Est Dabaro,CSCom,Rural,FS004,39311
+Dabaro,AS Dabaro 5,CSCom Ouest Dabaro,CSCom,Rural,FS005,58825
+Dabaro,AS Dabaro 6,CSRef Dabaro,CSRef,Urbain,FS006,116872
+Sikoura,AS Sikoura 1,CSCom Centre Sikoura,CSCom,Rural,FS007,31483
+Sikoura,AS Sikoura 2,CSCom Nord Sikoura,CSCom,Rural,FS008,39158
+Sikoura,AS Sikoura 3,CSCom Sud Sikoura,CSCom,Urbain,FS009,67035
+Sikoura,AS Sikoura 4,CSCom Est Sikoura,CSCom,Urbain,FS010,57777
+Sikoura,AS Sikoura 5,CSCom Ouest Sikoura,CSCom,Rural,FS011,32658
+Sikoura,AS Sikoura 6,CSRef Sikoura,CSRef,Rural,FS012,69886
+Bandiala,AS Bandiala 1,CSCom Centre Bandiala,CSCom,Rural,FS013,89969
+Bandiala,AS Bandiala 2,CSCom Nord Bandiala,CSCom,Rural,FS014,103385
+Bandiala,AS Bandiala 3,CSCom Sud Bandiala,CSCom,Rural,FS015,22303
+Bandiala,AS Bandiala 4,CSCom Est Bandiala,CSCom,Urbain,FS016,51241
+Bandiala,AS Bandiala 5,CSCom Ouest Bandiala,CSCom,Urbain,FS017,55257
+Bandiala,AS Bandiala 6,CSRef Bandiala,CSRef,Rural,FS018,33841
+Tioronso,AS Tioronso 1,CSCom Centre Tioronso,CSCom,Rural,FS019,47547
+Tioronso,AS Tioronso 2,CSCom Nord Tioronso,CSCom,Rural,FS020,30322
+Tioronso,AS Tioronso 3,CSCom Sud Tioronso,CSCom,Urbain,FS021,23136
+Tioronso,AS Tioronso 4,CSCom Est Tioronso,CSCom,Rural,FS022,17418
+Tioronso,AS Tioronso 5,CSCom Ouest Tioronso,CSCom,Urbain,FS023,75655
+Tioronso,AS Tioronso 6,CSRef Tioronso,CSRef,Rural,FS024,46918
+Mokéla,AS Mokéla 1,CSCom Centre Mokéla,CSCom,Rural,FS025,38491
+Mokéla,AS Mokéla 2,CSCom Nord Mokéla,CSCom,Rural,FS026,23903
+Mokéla,AS Mokéla 3,CSCom Sud Mokéla,CSCom,Rural,FS027,25587
+Mokéla,AS Mokéla 4,CSCom Est Mokéla,CSCom,Rural,FS028,44337
+Mokéla,AS Mokéla 5,CSCom Ouest Mokéla,CSCom,Rural,FS029,24573
+Mokéla,AS Mokéla 6,CSRef Mokéla,CSRef,Rural,FS030,32105
+Niafara,AS Niafara 1,CSCom Centre Niafara,CSCom,Urbain,FS031,40389
+Niafara,AS Niafara 2,CSCom Nord Niafara,CSCom,Rural,FS032,42550
+Niafara,AS Niafara 3,CSCom Sud Niafara,CSCom,Rural,FS033,76212
+Niafara,AS Niafara 4,CSCom Est Niafara,CSCom,Rural,FS034,29206
+Niafara,AS Niafara 5,CSCom Ouest Niafara,CSCom,Rural,FS035,54360
+Niafara,AS Niafara 6,CSRef Niafara,CSRef,Urbain,FS036,84280

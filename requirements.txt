@@ -1,0 +1,6 @@
+# Dépendances de l'application (Streamlit Community Cloud lit ce fichier)
+streamlit>=1.50
+pandas>=2.2
+numpy>=1.26
+plotly>=6.0
+openpyxl>=3.1
