@@ -49,8 +49,8 @@ Généré par `src/nettoyage.py`. Données 100 % fictives.
 
 ## Règles retenues
 
-- **Doublons** : même `_uuid` = même soumission renvoyée ; la première est gardée.
-- **Districts** : suppression des espaces, de la casse et des accents puis rapprochement avec la liste officielle des 6 districts.
-- **Âge** : hors [0 ; 110] ans : valeur mise à manquant. La `tranche_age` saisie est conservée (cohérente avec l'âge réel dans le formulaire).
-- **Température** : hors [34 ; 43] °C : on teste ÷10, ×10, ÷100 ; si le résultat est plausible il est retenu (`temperature_statut = virgule_corrigee`), sinon manquant (`aberrante`).
-- **Manquants** : sexe déduit quand la patiente est enceinte, sinon « Non renseigné » ; température non imputée ; `espece_plasmodium` et `signe_gravite` vides par construction (cas négatifs / non graves).
+- Doublons : même `_uuid` = même soumission renvoyée ; la première est gardée.
+- Districts : suppression des espaces, de la casse et des accents puis rapprochement avec la liste officielle des 6 districts.
+- Âge : hors [0 ; 110] ans : valeur mise à manquant. La `tranche_age` saisie est conservée (cohérente avec l'âge réel dans le formulaire).
+- Température : hors [34 ; 43] °C : on teste ÷10, ×10, ÷100 ; si le résultat est plausible il est retenu (`temperature_statut = virgule_corrigee`), sinon manquant (`aberrante`).
+- Manquants : sexe déduit quand la patiente est enceinte, sinon « Non renseigné » ; température non imputée ; `espece_plasmodium` et `signe_gravite` vides par construction (cas négatifs / non graves).

@@ -14,7 +14,7 @@ code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip()))
 md("""
 # Analyse exploratoire : surveillance du paludisme (2023-2025)
 
-**Données 100 % fictives** : 22 000 consultations pour fièvre dans 6 districts, issues d'un export
+Données 100 % fictives : 22 000 consultations pour fièvre dans 6 districts, issues d'un export
 KoboToolbox nettoyé par `src/nettoyage.py`, et une table mensuelle par district (population,
 pluviométrie, intrants, MILDA, CPS).
 
@@ -78,7 +78,7 @@ plt.show()
 pos_mois.round(1).to_frame("positivité %").T
 """)
 md("""
-Le pic se situe en **septembre**, 1 à 2 mois après le maximum des pluies (juillet-août). La
+Le pic se situe en septembre, 1 à 2 mois après le maximum des pluies (juillet-août). La
 positivité suit la même courbe : en saison sèche, une fièvre sur trois environ est due au paludisme,
 contre près de deux sur trois au pic.
 """)
@@ -146,7 +146,7 @@ axes[0].set_ylabel("Incidence mensuelle /1 000")
 plt.tight_layout(); plt.show()
 """)
 md("""
-La corrélation est **maximale avec un décalage d'un mois** (Pearson r = 0,88) : le temps pour que les gîtes
+La corrélation est maximale avec un décalage d'un mois (Pearson r = 0,88) : le temps pour que les gîtes
 larvaires se forment, que la population de moustiques augmente et que l'incubation se fasse. La
 pluie du mois même est moins prédictive (r = 0,58). C'est une corrélation écologique sur données
 agrégées, saisonnières des deux côtés : elle décrit un calendrier, pas une causalité démontrée.
@@ -181,7 +181,7 @@ md("""
 ## 6. Campagne MILDA de juin 2024
 
 Comparaison de la saison de transmission (juillet-décembre) avant et après la distribution de masse.
-Comme la pluie varie d'une année à l'autre, on regarde aussi le **ratio cas / pluie du mois précédent**.
+Comme la pluie varie d'une année à l'autre, on regarde aussi le ratio cas / pluie du mois précédent.
 """)
 code("""
 dist = mens.groupby(["annee", "mois"])["milda_distribuees"].sum().unstack(0)
@@ -204,8 +204,8 @@ saison.round(2)
 """)
 md("""
 Après la campagne, l'incidence de la saison de transmission baisse (-6 % en 2024, -12 % en 2025
-par rapport à 2023) ainsi que la positivité. **Mais rapportés à la pluie du mois précédent, les cas
-ne baissent pas** (de 54 à 57 cas pour 100 mm) : les saisons 2024 et 2025 ont été moins pluvieuses.
+par rapport à 2023) ainsi que la positivité. Mais rapportés à la pluie du mois précédent, les cas
+ne baissent pas (de 54 à 57 cas pour 100 mm) : les saisons 2024 et 2025 ont été moins pluvieuses.
 L'usage déclaré de la MILDA par les consultants ne bouge pas non plus (≈ 62 %). Avec 3 saisons,
 sans groupe témoin, on ne peut donc pas attribuer la baisse à la campagne : il faudrait une série
 plus longue (séries temporelles interrompues ajustées sur la pluie) ou des districts de comparaison.
@@ -216,8 +216,8 @@ md("""
 
 La CPS cible les enfants de 3 à 59 mois de juillet à octobre, chaque année et dans tous les districts :
 il n'y a donc pas de période ni de zone sans CPS pour comparer. On regarde deux indices indirects :
-la **part des <5 ans** parmi les cas pendant les mois CPS, et l'association entre la **couverture
-CPS** d'un district et l'incidence chez les <5 ans.
+la part des <5 ans parmi les cas pendant les mois CPS, et l'association entre la couverture
+CPS d'un district et l'incidence chez les <5 ans.
 """)
 code("""
 conf_cps = conf.assign(periode_cps=conf["mois"].between(7, 10).map({True: "Juil-oct (CPS)", False: "Autres mois"}))

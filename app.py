@@ -24,13 +24,13 @@ TRANCHES = ["0-4 ans", "5-14 ans", "15 ans et +"]
 MOIS_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août",
            "sept.", "oct.", "nov.", "déc."]
 
-st.set_page_config(page_title="Surveillance paludisme", page_icon="🦟", layout="wide")
+st.set_page_config(page_title="Surveillance paludisme", layout="wide")
 
 
 # --------------------------------------------------------------------------
 # Données
 # --------------------------------------------------------------------------
-@st.cache_data(show_spinner="Chargement des données…")
+@st.cache_data(show_spinner="Chargement des données...")
 def charger() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     df = pd.read_csv(CLEAN / "consultations_clean.csv", parse_dates=["date_consultation"])
     mens = pd.read_csv(CLEAN / "mensuel_district.csv")
@@ -103,7 +103,7 @@ def denominateur_population(m: pd.DataFrame) -> tuple[float, str]:
 with st.sidebar:
     st.divider()
     st.download_button(
-        "⬇️ Télécharger les données filtrées (CSV)",
+        "Télécharger les données filtrées (CSV)",
         df.to_csv(index=False).encode("utf-8-sig"),
         file_name=f"paludisme_filtre_{debut:%Y%m%d}_{fin:%Y%m%d}.csv",
         mime="text/csv", width="stretch")
@@ -143,7 +143,7 @@ def page_vue_ensemble():
     c[4].metric("Taux d'hospitalisation", fmt_pct(ind.taux_hospitalisation(df)),
                 help="Cas confirmés hospitalisés")
     if filtre_demographique and type_pop == "totale":
-        st.caption("⚠️ Filtre âge/sexe actif : l'incidence est rapportée à la population totale "
+        st.caption("Filtre âge/sexe actif : l'incidence est rapportée à la population totale "
                    "(pas de dénominateur par sexe ou 5-14 / 15+ ans).")
 
     # Courbe hebdomadaire + seuil épidémique
@@ -165,7 +165,7 @@ def page_vue_ensemble():
     fig.add_scatter(x=al["debut_semaine"], y=al["cas"], mode="markers", name="Alerte (> seuil)",
                     marker=dict(color=ROUGE_ALERTE, size=10, symbol="triangle-up",
                                 line=dict(color="white", width=1.5)),
-                    hovertemplate="⚠️ Alerte : %{y} cas<extra></extra>")
+                    hovertemplate="Alerte : %{y} cas<extra></extra>")
     st.plotly_chart(mise_en_page(fig, 400, yaxis_title="Cas / semaine"), width="stretch")
     st.caption("Seuil d'une semaine *w* de l'année *A* = moyenne + 2 écarts-types des semaines "
                "*w*-2 à *w*+2 de toutes les années antérieures à *A*. Pas de seuil en 2023 "
@@ -174,7 +174,7 @@ def page_vue_ensemble():
     if al.empty:
         st.success("Aucune semaine au-dessus du seuil épidémique sur la période.")
     else:
-        st.error(f"⚠️ {len(al)} semaine(s) au-dessus du seuil épidémique")
+        st.error(f"{len(al)} semaine(s) au-dessus du seuil épidémique")
         tab = al.assign(
             semaine=lambda d: "S" + d["semaine_epi"].astype(str).str.zfill(2) + "-" + d["annee_epi"].astype(str),
             depassement=lambda d: (d["cas"] / d["seuil"] - 1) * 100,
@@ -415,10 +415,10 @@ def page_intrants():
 
 
 nav = st.navigation([
-    st.Page(page_vue_ensemble, title="Vue d'ensemble", icon="📈", default=True),
-    st.Page(page_districts, title="Districts", icon="🗺️", url_path="districts"),
-    st.Page(page_graves, title="Cas graves et létalité", icon="🏥", url_path="graves"),
-    st.Page(page_pluie, title="Pluviométrie", icon="🌧️", url_path="pluviometrie"),
-    st.Page(page_intrants, title="Intrants", icon="📦", url_path="intrants"),
+    st.Page(page_vue_ensemble, title="Vue d'ensemble", default=True),
+    st.Page(page_districts, title="Districts", url_path="districts"),
+    st.Page(page_graves, title="Cas graves et létalité", url_path="graves"),
+    st.Page(page_pluie, title="Pluviométrie", url_path="pluviometrie"),
+    st.Page(page_intrants, title="Intrants", url_path="intrants"),
 ])
 nav.run()

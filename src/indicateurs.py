@@ -140,7 +140,7 @@ def seuil_epidemique(hebdo: pd.DataFrame, fenetre: int = 2, k: float = 2.0) -> p
 
     `hebdo` : colonnes annee_epi, semaine_epi, cas.
     Pour la semaine w de l'année A, la référence est l'ensemble des semaines
-    w-fenetre … w+fenetre de toutes les années < A (avec 3 ans de données, une
+    w-fenetre à w+fenetre de toutes les années < A (avec 3 ans de données, une
     seule semaine par année antérieure donnerait un écart-type instable).
     Les semaines de la 1re année n'ont pas de seuil.
     """

@@ -246,15 +246,15 @@ def rapport_qualite(df: pd.DataFrame, journal: Journal, meta: dict) -> str:
         "",
         "## Règles retenues",
         "",
-        "- **Doublons** : même `_uuid` = même soumission renvoyée ; la première est gardée.",
-        "- **Districts** : suppression des espaces, de la casse et des accents puis "
+        "- Doublons : même `_uuid` = même soumission renvoyée ; la première est gardée.",
+        "- Districts : suppression des espaces, de la casse et des accents puis "
         "rapprochement avec la liste officielle des 6 districts.",
-        f"- **Âge** : hors [{AGE_MIN} ; {AGE_MAX}] ans : valeur mise à manquant. La `tranche_age` saisie "
+        f"- Âge : hors [{AGE_MIN} ; {AGE_MAX}] ans : valeur mise à manquant. La `tranche_age` saisie "
         "est conservée (cohérente avec l'âge réel dans le formulaire).",
-        f"- **Température** : hors [{TEMP_MIN:g} ; {TEMP_MAX:g}] °C : on teste ÷10, ×10, ÷100 ; "
+        f"- Température : hors [{TEMP_MIN:g} ; {TEMP_MAX:g}] °C : on teste ÷10, ×10, ÷100 ; "
         "si le résultat est plausible il est retenu (`temperature_statut = virgule_corrigee`), "
         "sinon manquant (`aberrante`).",
-        "- **Manquants** : sexe déduit quand la patiente est enceinte, sinon "
+        "- Manquants : sexe déduit quand la patiente est enceinte, sinon "
         f"« {NON_RENSEIGNE} » ; température non imputée ; `espece_plasmodium` et "
         "`signe_gravite` vides par construction (cas négatifs / non graves).",
     ]
