@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Surveillance du paludisme</title>
+<meta name="description" content="Tableau de bord de surveillance épidémiologique du paludisme (données fictives), Streamlit exécuté dans le navigateur.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build/stlite.css">
+<style>
+  body { margin: 0; background: #ffffff; font-family: "Source Sans Pro", Arial, sans-serif; }
+  #chargement { max-width: 640px; margin: 18vh auto 0; padding: 0 16px; color: #31333f; text-align: center; }
+  #chargement h1 { font-size: 24px; margin: 0 0 12px; }
+  #chargement p { color: #6b6c75; line-height: 1.5; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="chargement">
+    <h1>Surveillance du paludisme</h1>
+    <p>Chargement de l'application dans votre navigateur.</p>
+    <p>Le premier affichage peut prendre une à deux minutes selon la connexion : Python et les données sont chargés directement dans le navigateur, sans serveur.</p>
+  </div>
+</div>
+<noscript>Cette page a besoin de JavaScript.</noscript>
+<script type="module">
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build/stlite.js";
+
+mount(
+  {
+    requirements: ["plotly", "narwhals"],
+    entrypoint: "app.py",
+    files: {
+      "app.py": { url: "./app.py" },
+      "src/__init__.py": { url: "./src/__init__.py" },
+      "src/indicateurs.py": { url: "./src/indicateurs.py" },
+      "data/clean/consultations_clean.csv": { url: "./data/clean/consultations_clean.csv" },
+      "data/clean/mensuel_district.csv": { url: "./data/clean/mensuel_district.csv" },
+      "data/clean/coordonnees_districts.csv": { url: "./data/clean/coordonnees_districts.csv" },
+    },
+    streamlitConfig: {
+      "theme.primaryColor": "#2a78d6",
+      "client.toolbarMode": "viewer",
+    },
+  },
+  document.getElementById("root"),
+);
+</script>
+</body>
+</html>

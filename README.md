@@ -2,6 +2,9 @@
 
 Application en ligne : https://surveillance-paludisme-kgzvndua6ydwth8dxec4uc.streamlit.app/
 
+Version sans serveur (Streamlit exécuté dans le navigateur avec stlite, premier chargement plus long) :
+https://ismaelkodjo.github.io/surveillance-paludisme/
+
 Tableau de bord interactif (Python, Streamlit, Plotly) construit à partir d'un export KoboToolbox de
 consultations pour fièvre : nettoyage des données, indicateurs de surveillance, seuil épidémique
 hebdomadaire, analyse du lien pluie-cas et suivi des intrants.
@@ -177,6 +180,7 @@ streamlit run app.py         # http://localhost:8501
 | `data/raw/` | export Kobo, classeur, coordonnées |
 | `data/clean/` | données nettoyées lues par l'application |
 | `docs/captures/` | captures d'écran |
+| `index.html` | version GitHub Pages : charge `app.py` et les données dans le navigateur avec stlite |
 
 ## Compétences mobilisées
 
