@@ -27,7 +27,8 @@ import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.1/build
 
 mount(
   {
-    requirements: ["plotly", "narwhals"],
+    // pyarrow : nécessaire à st.dataframe (stlite ne l'installe que si l'application l'importe)
+    requirements: ["plotly", "narwhals", "pyarrow"],
     entrypoint: "app.py",
     files: {
       "app.py": { url: "./app.py" },
