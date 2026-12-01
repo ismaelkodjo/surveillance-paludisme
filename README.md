@@ -2,8 +2,11 @@
 
 Application en ligne : https://surveillance-paludisme-kgzvndua6ydwth8dxec4uc.streamlit.app/
 
-Version sans serveur (Streamlit exécuté dans le navigateur avec stlite, premier chargement plus long) :
-https://ismaelkodjo.github.io/surveillance-paludisme/
+Version web légère (s'ouvre en une ou deux secondes, mêmes pages et mêmes chiffres) :
+https://ismaelkodjo.github.io/surveillance-paludisme/web/
+
+Version sans serveur (Streamlit exécuté dans le navigateur avec stlite, premier chargement d'une à deux
+minutes) : https://ismaelkodjo.github.io/surveillance-paludisme/
 
 Tableau de bord interactif (Python, Streamlit, Plotly) construit à partir d'un export KoboToolbox de
 consultations pour fièvre : nettoyage des données, indicateurs de surveillance, seuil épidémique
@@ -103,6 +106,22 @@ d'âge, sexe), téléchargement des données filtrées en CSV et mise en cache d
 | ![Districts](docs/captures/02_districts.png) | ![Cas graves](docs/captures/03_cas_graves.png) |
 | ![Pluviométrie](docs/captures/04_pluviometrie.png) | ![Intrants](docs/captures/05_intrants.png) |
 
+### Version web légère
+
+L'application Streamlit a besoin d'un serveur Python ; la version stlite charge Python, pandas, Plotly
+et 9 Mo de données dans le navigateur, ce qui prend une à deux minutes. Le script
+`scripts/page_web.py` produit donc aussi `web/index.html`, une page autonome d'environ 140 Ko
+(35 Ko compressée) qui reprend les 5 pages et les mêmes filtres avec Chart.js.
+
+- La page ne contient pas les consultations : seulement des effectifs agrégés par mois, district,
+  tranche d'âge et sexe (et par semaine épidémiologique pour le seuil), calculés avec
+  `src/indicateurs.py`. Les indicateurs sont recalculés dans le navigateur à partir de ces effectifs.
+- Le filtre de période se fait au mois (au jour près dans l'application Streamlit). Le téléchargement
+  CSV des consultations filtrées n'existe que dans l'application.
+- `scripts/verification_page_web.py` exécute `app.py` (streamlit.testing) et le code JavaScript de la
+  page (Node.js) avec 4 combinaisons de filtres, puis compare les indicateurs, les tableaux et les séries
+  des graphiques : 3 881 valeurs, aucun écart.
+
 ## Cinq constats
 
 Chiffres recalculés sur les données nettoyées (2023-2025, 6 districts).
@@ -156,8 +175,11 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt
 
 python -m src.nettoyage      # régénère data/clean/ et le rapport qualité
-pytest                       # 48 tests
+pytest                       # 50 tests (Node.js nécessaire pour le contrôle de la page web)
 streamlit run app.py         # http://localhost:8501
+
+python scripts/page_web.py               # régénère web/index.html
+python scripts/verification_page_web.py  # compare la page web à l'application (2 à 3 min)
 ```
 
 ## Déployer sur Streamlit Community Cloud
@@ -175,7 +197,10 @@ streamlit run app.py         # http://localhost:8501
 | `app.py` | tableau de bord Streamlit (5 pages) |
 | `src/nettoyage.py` | passage de l'export Kobo brut aux données propres, rapport qualité |
 | `src/indicateurs.py` | indicateurs et seuil épidémique |
-| `tests/` | tests pytest : nettoyage, indicateurs, pages de l'application |
+| `scripts/page_web.py` | génère la version web légère `web/index.html` (agrégats et Chart.js) |
+| `scripts/verification_page_web.py` | compare les chiffres de la page web à ceux de l'application |
+| `web/index.html` | version web légère publiée sur GitHub Pages |
+| `tests/` | tests pytest : nettoyage, indicateurs, pages de l'application, page web |
 | `notebooks/` | analyse exploratoire et script qui génère le notebook |
 | `data/raw/` | export Kobo, classeur, coordonnées |
 | `data/clean/` | données nettoyées lues par l'application |
@@ -188,6 +213,7 @@ streamlit run app.py         # http://localhost:8501
 - Python / pandas : nettoyage, contrôle qualité, agrégations, jointures, séries hebdomadaires ISO
 - Épidémiologie : indicateurs de surveillance, seuil épidémique, odds ratio, corrélation avec décalage
 - Plotly : graphiques interactifs, double axe, carte de chaleur, carte à bulles
+- JavaScript / Chart.js : version web statique, contrôlée contre l'application
 - Streamlit : application multipage, filtres, cache, export CSV, déploiement
 - Tests : pytest (fonctions de nettoyage, indicateurs, exécution de chaque page)
 - Git / GitHub : versionnement et publication
